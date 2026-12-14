@@ -97,7 +97,7 @@ const ENEMY_NAMES = ['Vex', 'Morra', 'Karg', 'Sable', 'Odo', 'Rusk', 'Hessa', 'T
    The Emberline starts off-map left and advances one column per round from
    round `emberFrom`. Palette tints terrain + sky glow per battle. */
 const MAPS = [
-  { name: 'Ashfield Crossing', sub: 'Battle 1 of 8 — first contact', emberFrom: 3,
+  { name: 'Ashfield Crossing', sub: 'Battle 1 of 8 — first contact', emberFrom: 4,
     palette: { sky: '#2a1408', plain: '#6b4a2a', plain2: '#5d3f23', forest: '#3d4a22', hill: '#7d5a33',
                marsh: '#4a3a20', ruins: '#5c5148', rock: '#3a3330', accent: '#ffb347' },
     rows: [
@@ -112,7 +112,7 @@ const MAPS = [
       '.....r.....h..',
       '...f......f...',
     ],
-    enemy: ['blade', 'blade', 'archer', 'scout', 'warden'] },
+    enemy: ['blade', 'archer', 'scout', 'warden'] },
   { name: 'Cinderwood Ambush', sub: 'Battle 2 of 8 — the trees remember', emberFrom: 3,
     palette: { sky: '#101a0c', plain: '#4c5527', plain2: '#414b21', forest: '#2c3d1a', hill: '#5d6136',
                marsh: '#33402a', ruins: '#55504a', rock: '#33302c', accent: '#a8e063' },
@@ -128,7 +128,7 @@ const MAPS = [
       '....f..r...f..',
       '.f....f....h..',
     ],
-    enemy: ['scout', 'archer', 'blade', 'archer', 'scout', 'warden'] },
+    enemy: ['scout', 'archer', 'blade', 'archer', 'warden'] },
   { name: 'The Sunken Causeway', sub: 'Battle 3 of 8 — hold the marsh road', emberFrom: 2,
     palette: { sky: '#0c1a1c', plain: '#3f5a52', plain2: '#36504a', forest: '#2a4438', hill: '#52705f',
                marsh: '#274b4f', ruins: '#4e5a58', rock: '#2e3838', accent: '#7fd4ff' },

@@ -36,7 +36,7 @@ function tileSafety(G, unit, x, y) {
   const foes = livingUnits(G.units, unit.side === 'player' ? 'enemy' : 'player');
   for (const f of foes) {
     const reach = f.movePts + CLASSES[f.cls].range[1];
-    if (manhattan(f.x, f.y, x, y) <= reach) s -= 6;
+    if (manhattan(f.x, f.y, x, y) <= reach) s -= 4;
   }
   return s;
 }
@@ -52,7 +52,7 @@ function planAiTurn(G, unit) {
 
   const reach = unit.rooted > 0
     ? new Map([[key(unit.x, unit.y), { x: unit.x, y: unit.y, cost: 0, prev: null }]])
-    : movementRange(G, G.units, unit);
+    : movementRange(G.grid, G.units, unit);
   const [rMin, rMax] = CLASSES[unit.cls].range;
   const [abA, abB] = CLASS_ABILITIES[unit.cls];
   const cdReady = id => unit.cooldowns[id] <= 0;

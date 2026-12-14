@@ -102,6 +102,7 @@ function setupBattle(index, seed) {
     const u = makeUnit(cls, 'player', s.x, s.y, HERO_NAMES[cls], 1 + Math.floor(index / 2));
     u.maxHp += 5;
     u.hp = u.maxHp;
+    u.atk += 1;
     G.units.push(u);
   });
   const foeSpots = deployPositions(G.grid, mapDef.enemy.length, 'enemy');

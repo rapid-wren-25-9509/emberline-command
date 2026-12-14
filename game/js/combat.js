@@ -216,7 +216,7 @@ function abilityTargets(G, unit, abilityId) {
     }
     case 'charge': {
       /* foes reachable: a stoppable tile next to them within move+2 */
-      const reach = movementRange(G, G.units, unit);
+      const reach = movementRange(G.grid, G.units, unit);
       return foes.filter(f => {
         for (const node of reach.values()) {
           if (manhattan(node.x, node.y, f.x, f.y) === 1) return true;
