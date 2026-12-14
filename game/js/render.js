@@ -27,7 +27,7 @@ const Render = (() => {
     ctx.closePath();
   }
 
-  function drawBackdrop(ctx, G, t) {
+  function drawBackdrop(ctx, G, t, staticOnly) {
     const pal = G.grid.mapDef.palette;
     const grad = ctx.createLinearGradient(0, 0, 0, VIEW.H);
     grad.addColorStop(0, pal.sky);
@@ -52,6 +52,16 @@ const Render = (() => {
     ctx.lineTo(L.gridX, L.gridY);
     ctx.closePath();
     ctx.fill();
+    ctx.restore();
+    if (staticOnly) return;
+    drawEmberDrift(ctx, t);
+  }
+
+  function drawEmberDrift(ctx, t) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(L.gridX, L.gridY, L.gridW, L.gridH);
+    ctx.clip();
     /* drifting embers */
     for (let i = 0; i < 46; i++) {
       const ex = L.gridX + ((i * 173 + t * (14 + (i % 5) * 6)) % L.gridW);
@@ -613,15 +623,55 @@ const Render = (() => {
     ctx.restore();
   }
 
+  /* Static terrain layer cached offscreen: backdrop + tiles + charred
+     columns. Rebuilt only when battle, fire line, camera or ember walls
+     change — keeps the frame cheap on software rendering too. */
+  let staticCache = { key: '', canvas: null };
+  function drawStaticLayer(ctx, G, t) {
+    let wallSig = '';
+    for (let y = 0; y < G.grid.h; y++) {
+      for (let x = 0; x < G.grid.w; x++) {
+        if (G.grid.tiles[y][x].emberWall > 0) wallSig += x + ':' + y + ';';
+      }
+    }
+    const key = [G.battleIndex, G.emberCol, G.cam.x.toFixed(2), G.cam.y.toFixed(2), wallSig].join('|');
+    if (staticCache.key !== key) {
+      if (!staticCache.canvas) {
+        staticCache.canvas = document.createElement('canvas');
+        staticCache.canvas.width = VIEW.W;
+        staticCache.canvas.height = VIEW.H;
+      }
+      const c = staticCache.canvas.getContext('2d');
+      c.clearRect(0, 0, VIEW.W, VIEW.H);
+      drawBackdrop(c, G, t, true);
+      c.save();
+      c.beginPath();
+      c.rect(L.gridX, L.gridY, L.gridW, L.gridH);
+      c.clip();
+      for (let y = 0; y < G.grid.h; y++) {
+        for (let x = 0; x < G.grid.w; x++) drawTile(c, G, G.grid.tiles[y][x], t);
+      }
+      /* charred columns under the flame wall */
+      for (let x = 0; x < G.emberCol; x++) {
+        for (let y = 0; y < G.grid.h; y++) {
+          const p = tilePx(G, x, y);
+          c.fillStyle = 'rgba(24,10,6,0.88)';
+          c.fillRect(p.x, p.y, L.cell, L.cell);
+        }
+      }
+      c.restore();
+      staticCache.key = key;
+    }
+    ctx.drawImage(staticCache.canvas, 0, 0);
+    drawEmberDrift(ctx, t);
+  }
+
   function drawBattlefield(ctx, G, t) {
-    drawBackdrop(ctx, G, t);
+    drawStaticLayer(ctx, G, t);
     ctx.save();
     ctx.beginPath();
     ctx.rect(L.gridX, L.gridY, L.gridW, L.gridH);
     ctx.clip();
-    for (let y = 0; y < G.grid.h; y++) {
-      for (let x = 0; x < G.grid.w; x++) drawTile(ctx, G, G.grid.tiles[y][x], t);
-    }
     drawEmberline(ctx, G, t);
     drawHighlights(ctx, G, t);
     /* units sorted by row so lower units overlap upper ones */

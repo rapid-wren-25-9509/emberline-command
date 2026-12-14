@@ -748,9 +748,9 @@ let lastTs = 0;
 function frame(ts) {
   requestAnimationFrame(frame);
   const now = ts / 1000;
-  let dt = Math.min(0.05, now - (lastTs || now));
+  let dt = Math.min(0.25, now - (lastTs || now));
   lastTs = now;
-  if (!G.frozen) update(dt * G.timeScale);
+  if (!G.frozen) update(Math.min(2.5, dt * G.timeScale));
   draw(now);
 }
 
@@ -758,21 +758,22 @@ function update(dt) {
   /* camera easing */
   G.cam.x += (G.camTarget.x - G.cam.x) * Math.min(1, dt * 5);
   G.cam.y += (G.camTarget.y - G.cam.y) * Math.min(1, dt * 5);
-  /* tweens */
-  if (G.tweens.length) {
+  /* tweens: spend the frame's whole time budget across the queue so a
+     slow frame (or high timeScale) doesn't stall the turn flow */
+  let budget = dt;
+  while (G.tweens.length && budget > 0) {
     const tw = G.tweens[0];
-    tw.t += dt;
-    const k = Math.min(1, tw.t / tw.dur);
-    tw.update(k);
-    if (k >= 1) {
+    const step = Math.min(budget, tw.dur - tw.t);
+    tw.t += step;
+    budget -= step;
+    tw.update(Math.min(1, tw.t / tw.dur));
+    if (tw.t >= tw.dur) {
       G.tweens.shift();
-      if (!G.tweens.length) G.animating = false;
       tw.done && tw.done();
     }
-  } else {
-    G.animating = false;
   }
-  /* AI scheduling */
+  G.animating = G.tweens.length > 0;
+  /* AI scheduling: fire as soon as the timer expires, even mid-frame-budget */
   if (G.aiTimer > 0 && !G.animating && G.phase === 'battle' && !G.results) {
     G.aiTimer -= dt;
     if (G.aiTimer <= 0) runAiActivation();
