@@ -6,7 +6,7 @@
 
 A turn-based tactics game for the make.fun bounty **"Make the best turn-based tactics game"** (`best-turn-based-tactics-game-20261213-1600`).
 
-You command six ember knights against the Ashen Host on a grid that is literally on fire: the **Emberline**, a wall of flame, advances one column every round, shrinking the safe map and forcing both armies to clash in the middle before the fire decides. The pulsing column burns next; anyone caught in the flames takes 9 damage a round.
+You command six ember knights against the Ashen Host on a grid that is literally on fire: the **Emberline**, a wall of flame, advances one column every round, shrinking the safe map and forcing both armies to clash in the middle before the fire decides. The pulsing column burns next; anyone caught in the flames takes 7 damage a round.
 
 - **6 classes** — Blade (frontline duelist), Lancer (reach + charge), Archer (range 2–4), Pyro (splash fire), Warden (living shield), Scout (fastest backstabber), each with its own sprite, weapon, stats and speed-driven place in the turn order
 - **8 campaign battles** — Ashfield Crossing, Cinderwood Ambush, the Sunken Causeway, Ruins of Vhal, High Ground of Embers, the Emberline Narrows, Cathedral of Cinders and the Heart of the Emberline, each with its own palette, terrain layout, enemy composition and Emberline start round

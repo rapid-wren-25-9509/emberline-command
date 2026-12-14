@@ -99,7 +99,10 @@ function setupBattle(index, seed) {
   const heroSpots = deployPositions(G.grid, PLAYER_SQUAD.length, 'player');
   PLAYER_SQUAD.forEach((cls, i) => {
     const s = heroSpots[i];
-    G.units.push(makeUnit(cls, 'player', s.x, s.y, HERO_NAMES[cls], 1 + Math.floor(index / 2)));
+    const u = makeUnit(cls, 'player', s.x, s.y, HERO_NAMES[cls], 1 + Math.floor(index / 2));
+    u.maxHp += 5;
+    u.hp = u.maxHp;
+    G.units.push(u);
   });
   const foeSpots = deployPositions(G.grid, mapDef.enemy.length, 'enemy');
   mapDef.enemy.forEach((cls, i) => {

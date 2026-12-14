@@ -116,7 +116,7 @@ const Hud = (() => {
       : '♨ EMBERLINE ADVANCES', 1146, 28);
     ctx.fillStyle = '#ffd9b0';
     ctx.font = '11px Verdana, sans-serif';
-    ctx.fillText('fire wall at column ' + G.emberCol + ' · 9 dmg if caught', 1146, 44);
+    ctx.fillText('fire wall at column ' + G.emberCol + ' · 7 dmg if caught', 1146, 44);
   }
 
   function drawLeftPanel(ctx, G) {

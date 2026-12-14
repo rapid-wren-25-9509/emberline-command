@@ -125,7 +125,7 @@ const Screens = (() => {
     ctx.font = 'bold 34px Georgia, serif';
     ctx.fillText('HOW TO COMMAND', VIEW.W / 2, y + 52);
     const rows = [
-      ['♨ THE EMBERLINE', 'A wall of fire advances one column every round. The pulsing column burns next — anyone caught takes 9 damage a round. The map always ends: kill them before the fire decides.'],
+      ['♨ THE EMBERLINE', 'A wall of fire advances one column every round. The pulsing column burns next — anyone caught takes 7 damage a round. The map always ends: kill them before the fire decides.'],
       ['⚔ YOUR TURN', 'Units act in speed order (right panel). Click blue tiles to move, red targets to attack. A or the Attack button arms your weapon; 1 and 2 fire class abilities; Space waits.'],
       ['✦ FLANKING +50%', 'Attack while an ally stands beside the same enemy and you strike for half again as much. Scouts double the bonus with Backstab.'],
       ['▲ HIGH GROUND +25%', 'Hills strike downhill harder. Forest gives +2 defence, ruins +3, marsh slows everyone to a crawl.'],

@@ -245,7 +245,7 @@ function emberlineDamage(G) {
     const t = tileAt(G.grid, u.x, u.y);
     const inFire = u.x < G.emberCol || (t && t.emberWall > 0);
     if (!inFire) continue;
-    const dmg = u.x < G.emberCol ? 9 : 6;
+    const dmg = u.x < G.emberCol ? 7 : 5;
     u.hp -= dmg;
     u.taken += dmg;
     u.flash = 0.35;
