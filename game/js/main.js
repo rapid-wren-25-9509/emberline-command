@@ -123,8 +123,8 @@ function setupBattle(index, seed) {
   G.highlights = { deploy: deployTiles() };
   G.cam = { x: 0, y: 0 };
   G.camTarget = { x: 0, y: 0 };
-  logLine('⚔ ' + mapDef.name + ' — deploy your line.', '#ffd166');
-  logLine('♨ Emberline advances from round ' + mapDef.emberFrom + '.', '#ff8a4a');
+  logLine('⚔ ' + mapDef.name + ' — deploy!', '#ffd166');
+  logLine('♨ Emberline from round ' + mapDef.emberFrom + '.', '#ff8a4a');
 }
 
 function deployTiles() {
@@ -962,7 +962,7 @@ const Staging = {
     place(f[4], 10, 6, 1);
     f[3].rooted = 1;
     G.log = [
-      { text: '⚔ Cinderwood Ambush — deploy your line.', color: '#ffd166' },
+      { text: '⚔ Cinderwood Ambush — deploy!', color: '#ffd166' },
       { text: 'Tobin Ash pins Rusk — cannot move!', color: '#a8e063' },
       { text: '♨ Emberline advances to column 1.', color: '#ff8a4a' },
       { text: 'Wren Quick hits Sable for 12 (flank!).', color: '#e8d9b8' },

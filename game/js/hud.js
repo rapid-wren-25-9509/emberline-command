@@ -41,9 +41,12 @@ const Hud = (() => {
     ctx.lineWidth = 1;
     Render.rr(ctx, x, y, w, h, 4); ctx.stroke();
     if (label) {
-      ctx.fillStyle = '#fff';
       ctx.font = 'bold 11px Verdana, sans-serif';
       ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(20,10,4,0.85)';
+      ctx.lineWidth = 3;
+      ctx.strokeText(label, x + w / 2, y + h - 3);
+      ctx.fillStyle = '#fff';
       ctx.fillText(label, x + w / 2, y + h - 3);
     }
   }
