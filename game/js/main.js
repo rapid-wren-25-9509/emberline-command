@@ -883,6 +883,7 @@ function stageBase(battleIndex, emberCol, round) {
 }
 
 function place(u, x, y, hpFrac) {
+  if (!u) return;
   u.x = x; u.y = y; u.px = x; u.py = y;
   if (hpFrac) u.hp = Math.max(1, Math.round(u.maxHp * hpFrac));
   u.facing = u.side === 'player' ? 1 : -1;
@@ -930,7 +931,6 @@ const Staging = {
     place(f[1], 8, 6, 0.7);
     place(f[2], 9, 3, 0.9);
     place(f[3], 8, 5, 0.62);
-    place(f[4], 9, 7, 0.95);
     hero('warden').shielded = 1;
     f[0].burning = 1;
     G.log = [
@@ -960,7 +960,6 @@ const Staging = {
     place(f[2], 10, 3, 0.9);
     place(f[3], 8, 7, 0.7);
     place(f[4], 10, 6, 1);
-    place(f[5], 11, 4, 0.85);
     f[3].rooted = 1;
     G.log = [
       { text: '⚔ Cinderwood Ambush — deploy your line.', color: '#ffd166' },
