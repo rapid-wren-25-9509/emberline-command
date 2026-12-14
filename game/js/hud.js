@@ -287,7 +287,7 @@ const Hud = (() => {
     ctx.fillStyle = DIM;
     ctx.font = '11.5px Verdana, sans-serif';
     ctx.fillText('Score ' + G.score + ' · Renown ' + G.renown, x, y); y += 17;
-    ctx.fillText('Flank +50% · Height +25% · Forest +2 def', x, y);
+    ctx.fillText('Flank +50% · Height +25%', x, y);
   }
 
   function drawBottomBar(ctx, G) {
