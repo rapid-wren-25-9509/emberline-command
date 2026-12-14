@@ -106,6 +106,11 @@ function setupBattle(index, seed) {
     const s = foeSpots[i];
     const u = makeUnit(cls, 'enemy', s.x, s.y, ENEMY_NAMES[(index * 3 + i) % ENEMY_NAMES.length],
       1 + Math.floor(index / 3));
+    /* the Ashen Host fights on ground the fire is eating: slightly softer
+       than the heroes so a good commander wins battle 1 and sweats battle 8 */
+    u.atk = Math.max(5, u.atk - 1);
+    u.maxHp = Math.round(u.maxHp * 0.92);
+    u.hp = u.maxHp;
     G.units.push(u);
   });
   G.selected = G.units[0];
@@ -469,6 +474,7 @@ function runAiActivation() {
   if (!u || !u.alive) { endActivation(); return; }
   const plan = planAiTurn(G, u);
   const doAction = () => {
+    focusCameraOn(u);
     if (!u.alive || checkBattleEnd()) { if (G.phase === 'battle' && !G.results) endActivation(); return; }
     const a = plan.action;
     if (a.type === 'attack' && a.target.alive) {
@@ -500,6 +506,7 @@ function playerMoveTo(node) {
   u.x = node.x; u.y = node.y; u.moved = true;
   G.highlights = null;
   animateMove(u, path, () => {
+    focusCameraOn(u);
     G.mode = 'attack';
     refreshHighlights();
     if (!G.highlights.attack || !G.highlights.attack.length) {
