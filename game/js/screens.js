@@ -171,7 +171,7 @@ const Screens = (() => {
   }
 
   function drawResults(ctx, G, t) {
-    ctx.fillStyle = 'rgba(12,5,3,0.72)';
+    ctx.fillStyle = 'rgba(12,5,3,0.84)';
     ctx.fillRect(0, 0, VIEW.W, VIEW.H);
     const R = G.results;
     const cx = VIEW.W / 2;
@@ -240,6 +240,7 @@ const Screens = (() => {
     heroes.forEach((u, i) => {
       const ry = 398 + i * 30;
       Hud.portrait(ctx, u, 470, ry + 9, 13);
+      ctx.textAlign = 'left';
       ctx.fillStyle = u.alive ? INK : '#8a7a66';
       ctx.font = '13px Verdana, sans-serif';
       ctx.fillText(u.name + (u.alive ? '' : ' †'), 492, ry + 14);

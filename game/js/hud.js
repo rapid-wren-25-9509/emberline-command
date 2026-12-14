@@ -77,9 +77,10 @@ const Hud = (() => {
     ctx.fillStyle = '#ff8a4a';
     ctx.font = 'bold 25px Georgia, serif';
     ctx.fillText('♨ EMBERLINE', 16, 30);
+    const titleW = ctx.measureText('♨ EMBERLINE').width;
     ctx.fillStyle = INK;
     ctx.font = 'bold 25px Georgia, serif';
-    ctx.fillText('COMMAND', 196, 30);
+    ctx.fillText('COMMAND', 16 + titleW + 10, 30);
     ctx.fillStyle = DIM;
     ctx.font = '12px Verdana, sans-serif';
     ctx.fillText('6 classes · 8 battles · 12 abilities · morale / flanking / height', 16, 48);
@@ -97,11 +98,11 @@ const Hud = (() => {
     ctx.textAlign = 'right';
     ctx.fillStyle = GOLD;
     ctx.font = 'bold 21px Georgia, serif';
-    ctx.fillText('ROUND ' + G.round, 1010, 30);
+    ctx.fillText('ROUND ' + G.round, 1008, 30);
     ctx.fillStyle = DIM;
     ctx.font = '12px Verdana, sans-serif';
     const safe = Math.max(0, G.grid.w - G.emberCol);
-    ctx.fillText(safe + ' columns of safe ground left', 1010, 48);
+    ctx.fillText(safe + ' columns of safe ground left', 1008, 48);
 
     const turnsToBurn = G.round < map.emberFrom ? map.emberFrom - G.round : 0;
     ctx.fillStyle = 'rgba(70,20,6,0.95)';
@@ -111,11 +112,11 @@ const Hud = (() => {
     ctx.fillStyle = '#ffb37e';
     ctx.font = 'bold 15px Georgia, serif';
     ctx.fillText(turnsToBurn > 0
-      ? `♨ EMBERLINE ADVANCES IN ${turnsToBurn}`
-      : '♨ EMBERLINE ADVANCES EVERY ROUND', 1146, 28);
+      ? `♨ EMBERLINE IN ${turnsToBurn} ROUND${turnsToBurn > 1 ? 'S' : ''}`
+      : '♨ EMBERLINE ADVANCES', 1146, 28);
     ctx.fillStyle = '#ffd9b0';
     ctx.font = '11px Verdana, sans-serif';
-    ctx.fillText('fire wall at column ' + G.emberCol + ' — 9 dmg to anyone caught', 1146, 44);
+    ctx.fillText('fire wall at column ' + G.emberCol + ' · 9 dmg if caught', 1146, 44);
   }
 
   function drawLeftPanel(ctx, G) {
@@ -127,7 +128,7 @@ const Hud = (() => {
     ctx.font = '13.5px Verdana, sans-serif';
     const foesLeft = livingUnits(G.units, 'enemy').length;
     const heroesLeft = livingUnits(G.units, 'player').length;
-    ctx.fillText('☑ Rout the Ashen Host', x, y); y += 19;
+    ctx.fillText((foesLeft === 0 ? '☑' : '☐') + ' Rout the Ashen Host', x, y); y += 19;
     ctx.fillStyle = DIM;
     ctx.fillText(`   enemies standing: ${foesLeft}`, x, y); y += 19;
     ctx.fillText(`   heroes standing: ${heroesLeft} of 6`, x, y); y += 19;
@@ -205,11 +206,15 @@ const Hud = (() => {
     }
     y += 8;
     heading(ctx, 'BATTLE LOG', x, y); y += 20;
-    ctx.font = '11.5px Verdana, sans-serif';
+    ctx.font = '11px Verdana, sans-serif';
+    ctx.textAlign = 'left';
     const lines = G.log.slice(-9);
     for (const line of lines) {
       ctx.fillStyle = line.color || DIM;
-      ctx.fillText(line.text, x, y);
+      let text = line.text;
+      while (ctx.measureText(text).width > 202 && text.length > 4) text = text.slice(0, -2);
+      if (text !== line.text) text = text.trim() + '…';
+      ctx.fillText(text, x, y);
       y += 16;
     }
   }
@@ -220,28 +225,28 @@ const Hud = (() => {
     let y = L.topH + 28;
     heading(ctx, 'TURN ORDER', x, y); y += 16;
     /* upcoming activations, active first */
-    const queue = G.turnQueue.slice(G.turnIndex, G.turnIndex + 9);
+    const queue = G.turnQueue.slice(G.turnIndex, G.turnIndex + 8);
     queue.forEach((u, i) => {
-      const ry = y + i * 37;
+      const ry = y + i * 34;
       if (i === 0) {
         ctx.fillStyle = 'rgba(255,180,90,0.18)';
-        Render.rr(ctx, x - 6, ry - 2, 212, 35, 7); ctx.fill();
+        Render.rr(ctx, x - 6, ry - 2, 212, 32, 7); ctx.fill();
         ctx.strokeStyle = GOLD; ctx.lineWidth = 1.6; ctx.stroke();
       }
-      portrait(ctx, u, x + 15, ry + 15, 14);
+      portrait(ctx, u, x + 15, ry + 14, 13);
       ctx.textAlign = 'left';
       ctx.fillStyle = u.alive ? INK : '#7a6a58';
       ctx.font = (i === 0 ? 'bold ' : '') + '13.5px Verdana, sans-serif';
-      ctx.fillText(u.name, x + 38, ry + 13);
+      ctx.fillText(u.name, x + 38, ry + 12);
       ctx.fillStyle = u.side === 'player' ? GOLD : '#ff8a6b';
       ctx.font = '11px Verdana, sans-serif';
       ctx.fillText((u.side === 'player' ? CLASSES[u.cls].name : u.title) +
-        ' · SPD ' + u.speed, x + 38, ry + 28);
+        ' · SPD ' + u.speed, x + 38, ry + 26);
       /* mini hp */
-      bar(ctx, x + 150, ry + 8, 52, 9, Math.max(0, u.hp) / u.maxHp,
+      bar(ctx, x + 150, ry + 7, 52, 9, Math.max(0, u.hp) / u.maxHp,
         u.hp / u.maxHp > 0.35 ? '#7dd956' : '#ff5a3c');
     });
-    y += Math.max(1, queue.length) * 37 + 14;
+    y += Math.max(1, queue.length) * 34 + 16;
 
     heading(ctx, 'MORALE', x, y); y += 12;
     ctx.fillStyle = DIM;
@@ -250,9 +255,13 @@ const Hud = (() => {
     ctx.fillText('Ember Knights', x, y + 10);
     bar(ctx, x + 96, y, 104, 13, G.morale / 100, '#ffb347', G.morale + '');
     y += 20;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = DIM;
+    ctx.font = '11.5px Verdana, sans-serif';
     ctx.fillText('Ashen Host', x, y + 10);
     bar(ctx, x + 96, y, 104, 13, G.enemyMorale / 100, '#ff5a3c', G.enemyMorale + '');
     y += 24;
+    ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
     ctx.font = '11px Verdana, sans-serif';
     ctx.fillText('75+ morale: +15% atk, +15% crit', x, y); y += 15;
@@ -273,13 +282,12 @@ const Hud = (() => {
       ctx.textAlign = 'center';
       ctx.fillText(done ? '✓' : (i + 1) + '', px + 23, py + 23);
     }
-    y += 92;
+    y += 88;
     ctx.textAlign = 'left';
     ctx.fillStyle = DIM;
     ctx.font = '11.5px Verdana, sans-serif';
     ctx.fillText('Score ' + G.score + ' · Renown ' + G.renown, x, y); y += 17;
-    ctx.fillText('Flank +50% · Height +25%', x, y); y += 17;
-    ctx.fillText('Forest +2 def, ruins +3 def', x, y);
+    ctx.fillText('Flank +50% · Height +25% · Forest +2 def', x, y);
   }
 
   function drawBottomBar(ctx, G) {
@@ -290,6 +298,7 @@ const Hud = (() => {
     ctx.textAlign = 'left';
     if (u && G.phase === 'battle') {
       portrait(ctx, u, 40, L.bottomY + 34, 22);
+      ctx.textAlign = 'left';
       ctx.fillStyle = INK;
       ctx.font = 'bold 16px Georgia, serif';
       ctx.fillText(u.name, 72, L.bottomY + 28);
@@ -314,7 +323,7 @@ const Hud = (() => {
     } else if (u && u.side === 'player') {
       const [abA, abB] = CLASS_ABILITIES[u.cls];
       defs.push({ id: 'attack', label: '⚔ Attack', sub: 'A · range ' + CLASSES[u.cls].range.join('-'),
-                  enabled: playerTurn && !u.acted, active: G.mode === 'attack', wide: 168 });
+                  enabled: playerTurn && !u.acted, active: G.mode === 'attack', wide: 150 });
       for (const [i, abId] of [abA, abB].entries()) {
         const ab = ABILITIES[abId];
         const cd = u.cooldowns[abId];
@@ -324,11 +333,11 @@ const Hud = (() => {
           sub: (i + 1) + ' · ' + (cd > 0 ? 'cooldown ' + cd : ab.desc.split('.')[0]),
           enabled: playerTurn && !u.acted && cd <= 0,
           active: G.mode === 'ability' && G.pendingAbility === abId,
-          wide: 238,
+          wide: 224,
         });
       }
       defs.push({ id: 'wait', label: '⏳ Wait', sub: 'Space · end activation',
-                  enabled: playerTurn, wide: 168 });
+                  enabled: playerTurn, wide: 150 });
     }
     let bx = 300;
     for (const d of defs) {
@@ -344,7 +353,10 @@ const Hud = (() => {
       ctx.fillText(d.label, bx + d.wide / 2, by + 22);
       ctx.fillStyle = d.enabled ? DIM : '#6e6050';
       ctx.font = '11px Verdana, sans-serif';
-      ctx.fillText(d.sub, bx + d.wide / 2, by + 39);
+      let sub = d.sub;
+      while (ctx.measureText(sub).width > d.wide - 16 && sub.length > 4) sub = sub.slice(0, -2);
+      if (sub !== d.sub) sub = sub.trim() + '…';
+      ctx.fillText(sub, bx + d.wide / 2, by + 39);
       if (d.enabled) G.buttons.push({ id: d.id, x: bx, y: by, w: d.wide, h: bh });
       bx += d.wide + 12;
     }
@@ -352,8 +364,8 @@ const Hud = (() => {
     ctx.textAlign = 'right';
     ctx.fillStyle = DIM;
     ctx.font = '11.5px Verdana, sans-serif';
-    ctx.fillText('Click unit/tile · A attack · 1/2 abilities', VIEW.W - 16, L.bottomY + 26);
-    ctx.fillText('Space wait · Tab next hero · M mute', VIEW.W - 16, L.bottomY + 44);
+    ctx.fillText('A attack · 1/2 abilities', VIEW.W - 16, L.bottomY + 26);
+    ctx.fillText('Space wait · M mute', VIEW.W - 16, L.bottomY + 44);
   }
 
   function draw(ctx, G) {

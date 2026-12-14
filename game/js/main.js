@@ -99,13 +99,13 @@ function setupBattle(index, seed) {
   const heroSpots = deployPositions(G.grid, PLAYER_SQUAD.length, 'player');
   PLAYER_SQUAD.forEach((cls, i) => {
     const s = heroSpots[i];
-    G.units.push(makeUnit(cls, 'player', s.x, s.y, HERO_NAMES[cls], 1 + Math.floor(index / 3)));
+    G.units.push(makeUnit(cls, 'player', s.x, s.y, HERO_NAMES[cls], 1 + Math.floor(index / 2)));
   });
   const foeSpots = deployPositions(G.grid, mapDef.enemy.length, 'enemy');
   mapDef.enemy.forEach((cls, i) => {
     const s = foeSpots[i];
     const u = makeUnit(cls, 'enemy', s.x, s.y, ENEMY_NAMES[(index * 3 + i) % ENEMY_NAMES.length],
-      1 + Math.floor(index / 2));
+      1 + Math.floor(index / 3));
     G.units.push(u);
   });
   G.selected = G.units[0];
@@ -899,7 +899,7 @@ function finishStage(active, calloutText, calloutSub, calloutColor) {
   focusCameraOn(active);
   G.cam.x = G.camTarget.x; G.cam.y = G.camTarget.y;
   G.calloutQueue = [];
-  G.callout = { text: calloutText, sub: calloutSub, color: calloutColor, t: 99, maxT: 99 };
+  G.callout = { text: calloutText, sub: calloutSub, color: calloutColor, t: 98, maxT: 99 };
   G.frozen = true;
 }
 

@@ -96,7 +96,7 @@ function counterAttack(G, defender, attacker) {
   const [rMin, rMax] = CLASSES[defender.cls].range;
   const d = manhattan(defender.x, defender.y, attacker.x, attacker.y);
   if (d < rMin || d > rMax || rMax > 2) return [];
-  const events = dealDamage(G, defender, attacker, { dmgMul: 0.6, label: 'COUNTER' });
+  const events = dealDamage(G, defender, attacker, { dmgMul: 0.5, label: 'COUNTER' });
   events.unshift({ type: 'counter', unit: defender });
   return events;
 }

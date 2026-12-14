@@ -278,7 +278,7 @@ const Render = (() => {
       }
     };
     if (hl.move) paint(hl.move, 'rgba(90,200,255,0.30)', 'rgba(140,225,255,0.75)');
-    if (hl.attack) paint(hl.attack, 'rgba(255,70,50,0.34)', 'rgba(255,120,90,0.9)');
+    if (hl.attack) paint(hl.attack, 'rgba(255,70,50,0.26)', 'rgba(255,120,90,0.85)');
     if (hl.ability) paint(hl.ability, 'rgba(255,190,60,0.36)', 'rgba(255,215,110,0.95)');
     if (hl.deploy) paint(hl.deploy, 'rgba(120,255,170,0.28)', 'rgba(150,255,195,0.8)');
     /* path preview dots */

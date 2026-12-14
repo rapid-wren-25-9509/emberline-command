@@ -36,7 +36,7 @@ function tileSafety(G, unit, x, y) {
   const foes = livingUnits(G.units, unit.side === 'player' ? 'enemy' : 'player');
   for (const f of foes) {
     const reach = f.movePts + CLASSES[f.cls].range[1];
-    if (manhattan(f.x, f.y, x, y) <= reach) s -= 3.5;
+    if (manhattan(f.x, f.y, x, y) <= reach) s -= 6;
   }
   return s;
 }
